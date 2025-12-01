@@ -1,0 +1,89 @@
+using AlfinfData.Views;
+using CommunityToolkit.Maui.Views;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Threading.Tasks;
+
+namespace AlfinfData.ViewModels
+{
+    public partial class MainViewModel : ObservableObject
+    {
+        [RelayCommand]
+        private async Task NavigateToInicio()
+        {
+            await Shell.Current.GoToAsync(nameof(InicioPage));
+        }
+
+        [RelayCommand]
+        private async Task NavigateToSeleccion()
+        {
+            await Shell.Current.GoToAsync(nameof(SeleccionPage));
+        }
+
+        [RelayCommand]
+        private async Task NavigateToTareas()
+        {
+            await Shell.Current.GoToAsync(nameof(HorasPage));
+        }
+
+        [RelayCommand]
+        private async Task NavigateToLectores()
+        {
+            await Shell.Current.GoToAsync(nameof(SalidasPage));
+        }
+
+        [RelayCommand]
+        private async Task NavigateToProduccion()
+        {
+            await Shell.Current.GoToAsync(nameof(ProduccionPage));
+        }
+
+        [RelayCommand]
+        private async Task NavigateToPanel()
+        {
+            await Shell.Current.GoToAsync(nameof(FinPage));
+        }
+
+        [RelayCommand]
+        private async Task OpenConfiguracion()
+        {
+            await Shell.Current.GoToAsync(nameof(ConfiguracionPage));
+        }
+
+        [RelayCommand]
+        private async Task OpenConfiguracionMenu()
+        {
+            string action = await Shell.Current.DisplayActionSheet(
+                "Opciones", "Cancelar", null, "Configuración");
+
+            if (action == "Configuración")
+            {
+                string password = await Shell.Current.DisplayPromptAsync(
+                    "Contraseña requerida",
+                    "Introduce la contraseña para acceder a la configuración:",
+                    "Aceptar", "Cancelar", "",
+                    maxLength: 10,
+                    keyboard: Keyboard.Numeric);
+
+                if (password == "123")
+                {
+                    await Shell.Current.GoToAsync(nameof(ConfiguracionPage));
+                }
+                else if (!string.IsNullOrWhiteSpace(password))
+                {
+                    await Shell.Current.DisplayAlert("Error", "Contraseña incorrecta.", "OK");
+                }
+            }
+        }
+
+
+
+        [RelayCommand]
+        private async Task OpenMenu()
+        {
+            await Shell.Current.GoToAsync(nameof(MenuPage));
+        }
+
+
+    }
+}

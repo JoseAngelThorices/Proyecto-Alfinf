@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AlfinfData.Views.MenuPage"
+    BackgroundColor="Transparent"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+
+        <!-- Fondo semitransparente -->
+        <BoxView Color="#00000066"
+                 HorizontalOptions="Fill"
+                 VerticalOptions="Fill">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnBackgroundTapped" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <!-- Panel lateral oculto inicialmente -->
+        <Frame x:Name="MenuPanel"
+               BackgroundColor="White"
+               CornerRadius="0"
+               WidthRequest="300"
+               HeightRequest="10000"
+               HorizontalOptions="Start"
+               VerticalOptions="Fill"
+               Padding="20"
+               HasShadow="True"
+               TranslationX="-300">
+            <!-- Esto lo esconde inicialmente -->
+            <VerticalStackLayout>
+                <Label Text="Menú lateral"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>
